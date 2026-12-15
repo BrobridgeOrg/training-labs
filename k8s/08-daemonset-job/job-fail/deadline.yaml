@@ -1,0 +1,14 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: deadline
+spec:
+  backoffLimit: 6
+  activeDeadlineSeconds: 15
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: work
+        image: docker.io/library/busybox:1.37
+        command: ["sh", "-c", "trap 'exit 143' TERM; sleep 60 & wait"]

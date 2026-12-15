@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: ds-ondelete
+  labels:
+    app: ds-ondelete
+spec:
+  updateStrategy:
+    type: OnDelete
+  selector:
+    matchLabels:
+      app: ds-ondelete
+  template:
+    metadata:
+      labels:
+        app: ds-ondelete
+    spec:
+      containers:
+      - name: agent
+        image: docker.io/library/busybox:1.37
+        command: ["sh", "-c", "trap 'exit 0' TERM; while true; do sleep 1; done"]

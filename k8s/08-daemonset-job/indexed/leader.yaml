@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: leader
+spec:
+  completionMode: Indexed
+  completions: 4
+  parallelism: 4
+  successPolicy:
+    rules:
+    - succeededIndexes: "0"
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: work
+        image: docker.io/library/busybox:1.37
+        # index 0 跑 5 秒就結束，其餘一直執行
+        command: ["sh", "-c", "trap 'exit 143' TERM; if [ $JOB_COMPLETION_INDEX -eq 0 ]; then sleep 5; else sleep 600 & wait; fi"]

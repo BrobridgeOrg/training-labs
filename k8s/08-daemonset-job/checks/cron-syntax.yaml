@@ -1,0 +1,79 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: six-fields
+spec:
+  schedule: "0 */1 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+          - name: work
+            image: docker.io/library/busybox:1.37
+            command: ["true"]
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: jenkins-h
+spec:
+  schedule: "H * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+          - name: work
+            image: docker.io/library/busybox:1.37
+            command: ["true"]
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: question
+spec:
+  schedule: "0 3 ? * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+          - name: work
+            image: docker.io/library/busybox:1.37
+            command: ["true"]
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: every
+spec:
+  schedule: "@every 5m"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+          - name: work
+            image: docker.io/library/busybox:1.37
+            command: ["true"]
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cron-tz
+spec:
+  schedule: "CRON_TZ=Asia/Taipei 0 3 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+          - name: work
+            image: docker.io/library/busybox:1.37
+            command: ["true"]
