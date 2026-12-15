@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mlk
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mlk
+  template:
+    metadata:
+      labels:
+        app: mlk
+    spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 50
+            podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app: mlk
+              matchLabelKeys: ["pod-template-hash"]
+              topologyKey: kubernetes.io/hostname
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app: mlk
+        matchLabelKeys: ["pod-template-hash"]
+      terminationGracePeriodSeconds: 5
+      containers:
+      - name: app
+        image: docker.io/library/busybox:1.37
+        command: ["sh", "-c", "trap 'exit 0' TERM; sleep 3600 & wait"]

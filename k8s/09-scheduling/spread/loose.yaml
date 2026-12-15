@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: loose
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: loose
+  template:
+    metadata:
+      labels:
+        app: loose
+    spec:
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: topology.kubernetes.io/zone
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app: loose
+      terminationGracePeriodSeconds: 5
+      containers:
+      - name: app
+        image: docker.io/library/busybox:1.37
+        command: ["sh", "-c", "trap 'exit 0' TERM; sleep 3600 & wait"]

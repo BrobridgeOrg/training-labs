@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: gt
+  labels:
+    app: gt
+spec:
+  tolerations:
+  - key: gpu-count
+    operator: Gt
+    value: "2"
+    effect: NoSchedule
+  containers:
+  - name: app
+    image: docker.io/library/busybox:1.37
+    command: ["sh", "-c", "trap 'exit 0' TERM; sleep 3600 & wait"]
