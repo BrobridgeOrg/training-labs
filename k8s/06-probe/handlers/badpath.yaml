@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: badpath
+spec:
+  nodeName: tk8s-worker-1
+  containers:
+  - name: web
+    image: docker.io/library/nginx:1.29-alpine
+    readinessProbe:
+      httpGet:
+        path: /healthz
+        port: 80
+      periodSeconds: 5

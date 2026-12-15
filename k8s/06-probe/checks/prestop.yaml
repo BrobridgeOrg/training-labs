@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: prestop
+spec:
+  nodeName: tk8s-worker-1
+  terminationGracePeriodSeconds: 30
+  containers:
+  - name: app
+    image: docker.io/library/busybox:1.37
+    command: ["sh", "-c", "trap 'echo $(date +%T) got TERM; exit 143' TERM; echo $(date +%T) start; sleep 3600 & wait"]
+    lifecycle:
+      preStop:
+        exec:
+          command: ["sh", "-c", "echo $(date +%T) preStop >> /proc/1/fd/1; sleep 2"]
+    livenessProbe:
+      exec:
+        command: ["false"]
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      failureThreshold: 1
+      terminationGracePeriodSeconds: 8

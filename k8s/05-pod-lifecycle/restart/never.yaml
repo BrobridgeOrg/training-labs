@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: done
+spec:
+  nodeName: tk8s-worker-1
+  restartPolicy: Never
+  containers:
+  - name: main
+    image: docker.io/library/busybox:1.37
+    command: ["sh", "-c", "echo work done; exit 0"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fail
+spec:
+  nodeName: tk8s-worker-1
+  restartPolicy: Never
+  containers:
+  - name: main
+    image: docker.io/library/busybox:1.37
+    command: ["sh", "-c", "echo something failed; exit 1"]

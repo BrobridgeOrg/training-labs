@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dflt
+  labels:
+    app: dflt
+spec:
+  replicas: 4
+  minReadySeconds: 5
+  selector:
+    matchLabels:
+      app: dflt
+  template:
+    metadata:
+      labels:
+        app: dflt
+    spec:
+      containers:
+      - name: nginx
+        image: docker.io/library/nginx:1.28-alpine

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: rules}
+spec:
+  nodeName: tk8s-worker-1
+  restartPolicy: Never
+  volumes: [{name: w, emptyDir: {}}]
+  containers:
+  - name: main
+    image: docker.io/library/busybox:1.37
+    command: ["sh","-c","if [ -f /w/x ]; then echo second run; exit 0; else touch /w/x; echo first run; exit 42; fi"]
+    volumeMounts: [{name: w, mountPath: /w}]
+    restartPolicy: Never
+    restartPolicyRules:
+    - action: Restart
+      exitCodes: {operator: In, values: [42]}

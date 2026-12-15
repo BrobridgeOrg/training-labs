@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: plain
+spec:
+  nodeName: tk8s-worker-1
+  containers:
+  - name: app
+    image: docker.io/library/busybox:1.37
+    command: ["sleep", "infinity"]

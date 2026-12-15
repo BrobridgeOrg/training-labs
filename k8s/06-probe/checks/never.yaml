@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: never
+spec:
+  nodeName: tk8s-worker-1
+  restartPolicy: Never
+  containers:
+  - name: app
+    image: docker.io/library/busybox:1.37
+    command: ["sh", "-c", "trap 'exit 143' TERM; sleep 3600 & wait"]
+    livenessProbe:
+      exec:
+        command: ["false"]
+      periodSeconds: 2
+      failureThreshold: 1

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hooks
+spec:
+  nodeName: tk8s-worker-1
+  containers:
+  - name: web
+    image: docker.io/library/nginx:1.29-alpine
+    lifecycle:
+      postStart:
+        exec:
+          command: ["sh", "-c", "date +%T > /usr/share/nginx/html/started"]
+      preStop:
+        sleep:
+          seconds: 10

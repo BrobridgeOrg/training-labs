@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: init
+spec:
+  nodeName: tk8s-worker-1
+  volumes:
+  - name: work
+    emptyDir: {}
+  initContainers:
+  - name: wait-db
+    image: docker.io/library/busybox:1.37
+    command: ["sh", "-c", "echo waiting; sleep 5"]
+  - name: prepare
+    image: docker.io/library/busybox:1.37
+    command: ["sh", "-c", "date > /work/ready; sleep 5"]
+    volumeMounts:
+    - name: work
+      mountPath: /work
+  containers:
+  - name: app
+    image: docker.io/library/busybox:1.37
+    command: ["sh", "-c", "cat /work/ready; exec sleep infinity"]
+    volumeMounts:
+    - name: work
+      mountPath: /work

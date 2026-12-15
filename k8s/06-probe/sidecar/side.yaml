@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: side
+spec:
+  nodeName: tk8s-worker-1
+  initContainers:
+  - name: proxy
+    image: docker.io/library/busybox:1.37
+    restartPolicy: Always
+    command: ["sh", "-c", "sleep 12; touch /tmp/up /tmp/alive; exec sleep infinity"]
+    startupProbe:
+      exec:
+        command: ["cat", "/tmp/up"]
+      periodSeconds: 2
+      failureThreshold: 30
+    livenessProbe:
+      exec:
+        command: ["cat", "/tmp/alive"]
+      periodSeconds: 5
+      failureThreshold: 1
+      terminationGracePeriodSeconds: 2
+  containers:
+  - name: main
+    image: docker.io/library/busybox:1.37
+    command: ["sleep", "infinity"]

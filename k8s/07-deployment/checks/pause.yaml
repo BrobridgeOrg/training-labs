@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pz
+  labels:
+    app: pz
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pz
+  template:
+    metadata:
+      labels:
+        app: pz
+    spec:
+      containers:
+      - name: nginx
+        image: docker.io/library/nginx:1.28-alpine

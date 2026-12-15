@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: recr
+  labels:
+    app: recr
+spec:
+  replicas: 2
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: recr
+  template:
+    metadata:
+      labels:
+        app: recr
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: nginx
+        image: docker.io/library/nginx:1.28-alpine
+        lifecycle:
+          preStop:
+            exec:
+              command: ["sleep", "20"]

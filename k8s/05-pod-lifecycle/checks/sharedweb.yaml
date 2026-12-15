@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: sharedweb}
+spec:
+  nodeName: tk8s-worker-1
+  shareProcessNamespace: true
+  containers:
+  - name: nginx
+    image: docker.io/library/nginx:1.29-alpine
+    command: ["sh", "-c", "nginx -g 'daemon off;'; echo nginx exited"]

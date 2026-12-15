@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: zero
+spec:
+  containers:
+  - name: app
+    image: docker.io/library/busybox:1.37
+    command: ["sleep", "infinity"]
+    livenessProbe:
+      exec:
+        command: ["true"]
+      periodSeconds: 0
+      timeoutSeconds: 0
+      failureThreshold: 0

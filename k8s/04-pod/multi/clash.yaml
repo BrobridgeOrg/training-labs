@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: clash
+spec:
+  nodeName: tk8s-worker-1
+  containers:
+  - name: a
+    image: docker.io/library/nginx:1.29-alpine
+  - name: b
+    image: docker.io/library/nginx:1.29-alpine

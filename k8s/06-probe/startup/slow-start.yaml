@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: slow-start
+spec:
+  nodeName: tk8s-worker-1
+  containers:
+  - name: app
+    image: docker.io/library/busybox:1.37
+    command: ["sh", "-c", "trap 'exit 143' TERM; sleep 30 & wait; echo ok > /tmp/index.html; exec httpd -f -p 8080 -h /tmp"]
+    startupProbe:
+      httpGet:
+        path: /
+        port: 8080
+      periodSeconds: 5
+      failureThreshold: 12
+    livenessProbe:
+      httpGet:
+        path: /
+        port: 8080
+      periodSeconds: 5
