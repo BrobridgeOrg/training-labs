@@ -1,0 +1,44 @@
+name: gitea
+services:
+  gitea:
+    image: gitea/gitea:1.27
+    environment:
+      - GITEA__database__DB_TYPE=postgres
+      - GITEA__database__HOST=db:5432
+      - GITEA__database__NAME=${DB_NAME}
+      - GITEA__database__USER=${DB_USER}
+      - GITEA__database__PASSWD__FILE=/run/secrets/db_password
+      - GITEA__security__INSTALL_LOCK=true
+    secrets:
+      - db_password
+    ports:
+      - "${GITEA_PORT}:3000"
+    volumes:
+      - git_data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: always
+  db:
+    image: postgres:18-alpine
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD_FILE=/run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - db_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    restart: always
+volumes:
+  db_data:
+  git_data:
+secrets:
+  db_password:
+    file: ./db_password.txt
